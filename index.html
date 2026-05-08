@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bali Origin Journey · July 2025</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ink: #1C1209;
+      --coffee: #5C3317;
+      --caramel: #B8793A;
+      --sage: #6B7F62;
+      --cream: #F5F0E8;
+      --white: #FDFAF5;
+      --border: #DDD5C8;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--ink); line-height: 1.7; }
+
+    /* ── OPENING ── */
+    .opening {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 5rem 2rem 4rem;
+      background: var(--ink);
+      position: relative;
+    }
+    .opening-inner { max-width: 640px; text-align: center; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.62rem; letter-spacing: 0.28em; text-transform: uppercase;
+      color: var(--caramel); margin-bottom: 2.5rem;
+    }
+    .opening h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.6rem, 7vw, 5rem);
+      font-weight: 300; color: var(--white);
+      line-height: 1.08; margin-bottom: 1.5rem;
+    }
+    .opening h1 em { font-style: italic; color: var(--caramel); }
+    .opening-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+      font-weight: 300; color: rgba(253,250,245,0.55);
+      line-height: 1.8; margin-bottom: 3rem;
+    }
+    .meta-row {
+      display: flex; align-items: center; justify-content: center;
+      gap: 1.5rem; flex-wrap: wrap;
+    }
+    .meta-item { display: flex; flex-direction: column; gap: 0.25rem; text-align: center; }
+    .meta-label { font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(253,250,245,0.3); }
+    .meta-value { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: rgba(253,250,245,0.75); font-weight: 300; }
+    .meta-sep { width: 1px; height: 36px; background: rgba(253,250,245,0.12); }
+
+    .arrow-down {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      color: rgba(253,250,245,0.2); font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase;
+    }
+    .arrow-down svg { opacity: 0.3; animation: bob 2s ease-in-out infinite; }
+    @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(5px)} }
+
+    /* ── PREMISE ── */
+    .premise {
+      max-width: 600px; margin: 0 auto;
+      padding: 6rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-tag { font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--caramel); display: block; margin-bottom: 2rem; }
+    .premise p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.15rem, 2.3vw, 1.42rem);
+      font-weight: 300; line-height: 1.85; color: var(--ink);
+    }
+    .premise p + p { margin-top: 1.5rem; }
+    .premise strong { font-weight: 600; color: var(--coffee); }
+
+    /* ── WHAT CHANGES ── */
+    .transform {
+      background: var(--white);
+      padding: 5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .transform-inner { max-width: 600px; margin: 0 auto; }
+    .transform h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 300; margin-bottom: 2.5rem; color: var(--ink);
+    }
+    .shifts { display: flex; flex-direction: column; gap: 0; }
+    .shift {
+      display: grid; grid-template-columns: 1fr auto 1fr;
+      align-items: center; gap: 1rem;
+      padding: 1.25rem 0; border-bottom: 1px solid var(--border);
+    }
+    .shift:first-child { border-top: 1px solid var(--border); }
+    .shift-from { font-size: 0.85rem; color: rgba(28,18,9,0.4); font-style: italic; }
+    .shift-arrow { font-size: 0.75rem; color: var(--caramel); }
+    .shift-to { font-size: 0.88rem; color: var(--ink); font-weight: 500; }
+
+    /* ── EXPERIENCE ── */
+    .experience { max-width: 600px; margin: 0 auto; padding: 5rem 2rem; border-bottom: 1px solid var(--border); }
+    .experience h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.5rem,3vw,2rem); font-weight: 300; margin-bottom: 2.5rem; }
+    .days { display: flex; flex-direction: column; }
+    .day-row { display: flex; gap: 1.5rem; padding: 1.5rem 0; border-bottom: 1px solid var(--border); align-items: flex-start; }
+    .day-row:first-child { border-top: 1px solid var(--border); }
+    .day-num { font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--caramel); min-width: 44px; padding-top: 0.15rem; }
+    .day-text { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; line-height: 1.65; }
+    .day-text strong { font-weight: 600; display: block; margin-bottom: 0.2rem; }
+
+    /* ── FOR WHOM ── */
+    .forwhom { background: var(--ink); padding: 5rem 2rem; }
+    .forwhom-inner { max-width: 600px; margin: 0 auto; }
+    .forwhom h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.5rem,3vw,2rem); font-weight: 300; color: var(--white); margin-bottom: 2.5rem; }
+    .who-list { display: flex; flex-direction: column; gap: 1rem; }
+    .who-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .who-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--caramel); margin-top: 0.6rem; flex-shrink: 0; }
+    .who-text { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: rgba(253,250,245,0.7); line-height: 1.65; }
+
+    /* ── FORM ── */
+    .form-wrap { max-width: 600px; margin: 0 auto; padding: 6rem 2rem 7rem; }
+    .form-head { margin-bottom: 3.5rem; }
+    .form-head h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem,3.5vw,2.4rem); font-weight: 300; margin-bottom: 0.6rem; }
+    .form-head p { font-size: 0.85rem; color: var(--coffee); opacity: 0.65; line-height: 1.75; }
+
+    .fields { display: flex; flex-direction: column; gap: 2rem; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .field { display: flex; flex-direction: column; gap: 0.45rem; }
+    .field.span2 { grid-column: 1/-1; }
+    .fl { font-size: 0.62rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--coffee); }
+    .optional { opacity: 0.45; font-weight: 300; }
+
+    input[type=text], input[type=email], input[type=tel], textarea, select {
+      font-family: 'Inter', sans-serif; font-size: 0.92rem; color: var(--ink);
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 3px; padding: 0.8rem 1rem; outline: none; width: 100%;
+      transition: border-color 0.2s, box-shadow 0.2s; appearance: none;
+    }
+    input::placeholder, textarea::placeholder { color: rgba(28,18,9,0.25); }
+    input:focus, textarea:focus, select:focus { border-color: var(--caramel); box-shadow: 0 0 0 3px rgba(184,121,58,0.1); }
+    textarea { resize: vertical; min-height: 90px; }
+
+    .radios { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.15rem; }
+    .radio-opt { display: flex; align-items: flex-start; gap: 0.75rem; cursor: pointer; }
+    .radio-opt input[type=radio] { width: 16px; height: 16px; min-width: 16px; margin-top: 0.18rem; accent-color: var(--caramel); cursor: pointer; }
+    .radio-opt span { font-size: 0.88rem; line-height: 1.5; }
+
+    .check-opt { display: flex; align-items: flex-start; gap: 0.75rem; cursor: pointer; margin-top: 0.5rem; }
+    .check-opt input[type=checkbox] { width: 16px; height: 16px; min-width: 16px; margin-top: 0.2rem; accent-color: var(--caramel); cursor: pointer; }
+    .check-opt span { font-size: 0.83rem; color: var(--coffee); opacity: 0.7; line-height: 1.6; }
+
+    .field-note { font-size: 0.72rem; color: var(--coffee); opacity: 0.45; margin-top: 0.35rem; line-height: 1.5; }
+
+    .submit-block { margin-top: 3rem; display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; }
+    .btn-primary {
+      font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--white); background: var(--ink);
+      border: none; padding: 1rem 2.5rem; border-radius: 3px;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--coffee); }
+    .submit-note { font-size: 0.72rem; color: var(--coffee); opacity: 0.45; line-height: 1.7; }
+    .submit-note a { color: var(--caramel); text-decoration: none; }
+
+    .success-state { display: none; text-align: center; padding: 3.5rem 2rem; background: var(--white); border: 1px solid var(--border); border-radius: 4px; }
+    .success-state.visible { display: block; }
+    .success-state h3 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; margin-bottom: 0.75rem; }
+    .success-state p { font-size: 0.87rem; color: var(--coffee); opacity: 0.65; line-height: 1.75; }
+
+    footer { background: var(--ink); text-align: center; padding: 2.5rem 2rem; }
+    footer p { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(253,250,245,0.22); }
+    footer a { color: var(--caramel); text-decoration: none; }
+
+    @media (max-width: 540px) {
+      .field-row { grid-template-columns: 1fr; }
+      .field.span2 { grid-column: 1; }
+      .shift { grid-template-columns: 1fr; gap: 0.25rem; }
+      .shift-arrow { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- OPENING -->
+<section class="opening">
+  <div class="opening-inner">
+    <span class="eyebrow">Bali Origin Journey</span>
+    <h1>What grows here<br>has a <em>story</em> to tell.</h1>
+    <p class="opening-body">
+      Five days in the highlands of Bali — walking coffee farms, sitting with producers, and learning to read a landscape as a living system.
+    </p>
+    <div class="meta-row">
+      <div class="meta-item">
+        <span class="meta-label">When</span>
+        <span class="meta-value">July 22 – 26, 2025</span>
+      </div>
+      <div class="meta-sep"></div>
+      <div class="meta-item">
+        <span class="meta-label">Where</span>
+        <span class="meta-value">Kintamani & Munduk, Bali</span>
+      </div>
+      <div class="meta-sep"></div>
+      <div class="meta-item">
+        <span class="meta-label">Group</span>
+        <span class="meta-value">8 people max</span>
+      </div>
+    </div>
+  </div>
+  <div class="arrow-down">
+    <svg width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M1 1l7 7 7-7" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+  </div>
+</section>
+
+<!-- PREMISE -->
+<section class="premise">
+  <span class="section-tag">The premise</span>
+  <p>
+    Coffee is one of the most traded commodities on earth — and one of the least understood. We know the cup. We rarely know the land, the farmer, or the decision chain between them.
+  </p>
+  <p>
+    This journey is built on a different proposition: that <strong>understanding where something comes from changes how you see it</strong> — and how you act in relation to it. Whether you work in coffee, in food systems, in investment, or simply in the world with open eyes, there is something here worth knowing.
+  </p>
+  <p>
+    We travel to <strong>Kintamani and Munduk</strong>, two distinct growing regions in Bali's highlands, to visit specialty producers, taste at origin, and explore what regenerative agriculture looks like not as a label, but as a daily practice.
+  </p>
+</section>
+
+<!-- WHAT SHIFTS -->
+<section class="transform">
+  <div class="transform-inner">
+    <span class="section-tag">What changes</span>
+    <h2>You'll leave seeing differently.</h2>
+    <div class="shifts">
+      <div class="shift">
+        <span class="shift-from">Coffee as product</span>
+        <span class="shift-arrow">→</span>
+        <span class="shift-to">Coffee as ecosystem</span>
+      </div>
+      <div class="shift">
+        <span class="shift-from">Sustainability as certification</span>
+        <span class="shift-arrow">→</span>
+        <span class="shift-to">Regeneration as practice</span>
+      </div>
+      <div class="shift">
+        <span class="shift-from">Farm as supply chain node</span>
+        <span class="shift-arrow">→</span>
+        <span class="shift-to">Farm as living system</span>
+      </div>
+      <div class="shift">
+        <span class="shift-from">Travel as experience</span>
+        <span class="shift-arrow">→</span>
+        <span class="shift-to">Travel as understanding</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE / ITINERARY -->
+<section class="experience">
+  <span class="section-tag">The journey</span>
+  <h2>Five days, deliberately designed.</h2>
+  <div class="days">
+    <div class="day-row">
+      <span class="day-num">Day 1</span>
+      <span class="day-text"><strong>Arrival in Ubud</strong>Welcome dinner, introductions, and orientation. Setting the frame for what we're here to understand.</span>
+    </div>
+    <div class="day-row">
+      <span class="day-num">Day 2</span>
+      <span class="day-text"><strong>Kintamani — farm immersion</strong>Walking a specialty coffee farm with the producer. Cupping at origin. Lunch in the field.</span>
+    </div>
+    <div class="day-row">
+      <span class="day-num">Day 3</span>
+      <span class="day-text"><strong>Processing & craft</strong>A deep look at how washed, natural, and honey processing shape flavor — and what each choice signals about values and trade-offs.</span>
+    </div>
+    <div class="day-row">
+      <span class="day-num">Day 4</span>
+      <span class="day-text"><strong>Munduk / Wanagiri — agroforestry</strong>A visit to a farm practicing agroforestry within a larger forest system. Conversation on land tenure, food sovereignty, and what regenerative actually means at scale.</span>
+    </div>
+    <div class="day-row">
+      <span class="day-num">Day 5</span>
+      <span class="day-text"><strong>Closing & integration</strong>Final cupping, reflection, and space to synthesize. Departure after lunch.</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOR WHOM -->
+<section class="forwhom">
+  <div class="forwhom-inner">
+    <span class="section-tag" style="color:var(--caramel)">This journey is for</span>
+    <h2>People who want to understand, not just experience.</h2>
+    <div class="who-list">
+      <div class="who-item"><div class="who-dot"></div><span class="who-text">Coffee professionals — roasters, buyers, baristas, founders — ready to go deeper into origin</span></div>
+      <div class="who-item"><div class="who-dot"></div><span class="who-text">People working in food systems, agroforestry, or regenerative agriculture who want to see these principles in a new context</span></div>
+      <div class="who-item"><div class="who-dot"></div><span class="who-text">Investors and advisors in sustainable food and agriculture looking to understand what's actually happening at the farm level</span></div>
+      <div class="who-item"><div class="who-dot"></div><span class="who-text">Curious, thoughtful travelers who want their time to produce something more than memories</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section class="form-wrap" id="apply">
+  <div class="form-head">
+    <span class="section-tag">Apply</span>
+    <h2>Express your interest</h2>
+    <p>We read every application personally. If it's a fit, we'll be in touch within five days with details on investment and next steps. Space is limited to eight people.</p>
+  </div>
+
+  <form id="theForm" novalidate>
+    <div class="fields">
+
+      <div class="field-row">
+        <div class="field">
+          <label class="fl">First name</label>
+          <input type="text" id="fname" placeholder="Ana" required />
+        </div>
+        <div class="field">
+          <label class="fl">Last name</label>
+          <input type="text" placeholder="Silva" />
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label class="fl">Email</label>
+          <input type="email" id="femail" placeholder="ana@email.com" required />
+        </div>
+        <div class="field">
+          <label class="fl">WhatsApp <span class="optional">(with country code)</span></label>
+          <input type="tel" placeholder="+31 6 00000000" />
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field span2">
+          <label class="fl">Where are you based?</label>
+          <input type="text" placeholder="Amsterdam, Netherlands" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="fl">How does coffee show up in your life or work?</label>
+        <div class="radios">
+          <label class="radio-opt"><input type="radio" name="role" /><span>I work in coffee — roasting, buying, cafés, or the supply chain</span></label>
+          <label class="radio-opt"><input type="radio" name="role" /><span>I work adjacent to coffee — hospitality, gastronomy, food systems</span></label>
+          <label class="radio-opt"><input type="radio" name="role" /><span>I invest in or advise sustainable food and agriculture businesses</span></label>
+          <label class="radio-opt"><input type="radio" name="role" /><span>I'm a curious enthusiast — specialty coffee is part of how I engage with the world</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="fl">What brings you to this journey specifically?</label>
+        <textarea placeholder="What question are you carrying? What do you hope to understand — or unlearn?"></textarea>
+      </div>
+
+      <div class="field">
+        <label class="fl">Dietary restrictions <span class="optional">(optional)</span></label>
+        <input type="text" placeholder="Vegetarian, vegan, allergies, etc." />
+      </div>
+
+      <div class="field">
+        <label class="fl">Health or mobility notes <span class="optional">(optional)</span></label>
+        <input type="text" placeholder="Anything we should know to make this experience work well for you" />
+        <p class="field-note">Kept confidential. The journey involves walking on uneven terrain — please flag anything relevant.</p>
+      </div>
+
+      <div>
+        <label class="check-opt">
+          <input type="checkbox" id="fterms" required />
+          <span>I understand this is an expression of interest. Submitting does not confirm my place — payment details will follow after my application is reviewed.</span>
+        </label>
+      </div>
+
+    </div>
+
+    <div class="submit-block">
+      <button type="submit" class="btn-primary">Send application</button>
+      <p class="submit-note">Every application is read by a human.<br>Questions first? <a href="mailto:hello@anandaframes.com">hello@anandaframes.com</a></p>
+    </div>
+  </form>
+
+  <div class="success-state" id="successMsg">
+    <h3>Application received.</h3>
+    <p>Thank you for your interest in the Bali Origin Journey.<br>We'll read your application carefully and be in touch within five days.</p>
+  </div>
+</section>
+
+<footer>
+  <p>Bali Origin Journey · July 2025 · <a href="https://instagram.com/ananda_frames">@ananda_frames</a></p>
+</footer>
+
+<script>
+  document.getElementById('theForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('fname').value.trim();
+    const email = document.getElementById('femail').value.trim();
+    const terms = document.getElementById('fterms').checked;
+    if (!name || !email || !terms) {
+      alert('Please fill in your name, email, and confirm the terms to continue.');
+      return;
+    }
+    this.style.display = 'none';
+    const s = document.getElementById('successMsg');
+    s.classList.add('visible');
+    s.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+</script>
+</body>
+</html>
